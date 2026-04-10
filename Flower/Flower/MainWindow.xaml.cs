@@ -12,7 +12,7 @@ namespace FlowerShopApp
     public partial class MainWindow : Window
     {
         string connectionString = "Server=.;Database=InternetFlowerShop;Trusted_Connection=True;TrustServerCertificate=True;";
-        byte[] selectedImageData = null; // Тимчасове сховище для фото
+        byte[] selectedImageData = null; 
 
         public MainWindow()
         {
@@ -20,7 +20,6 @@ namespace FlowerShopApp
             Refresh_Click(null, null);
         }
 
-        // Завантаження даних у таблицю
         private void LoadData(string query)
         {
             try
@@ -40,7 +39,6 @@ namespace FlowerShopApp
         private void Refresh_Click(object sender, RoutedEventArgs e) =>
             LoadData("SELECT id_flower, name, price, stock, image_data FROM Flower");
 
-        // --- РОБОТА З ФОТО ---
 
         private void UploadPhoto_Click(object sender, RoutedEventArgs e)
         {
@@ -73,7 +71,6 @@ namespace FlowerShopApp
             imgFlower.Source = bitmap;
         }
 
-        // --- ОПЕРАЦІЇ З ДАНИМИ ---
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
@@ -157,8 +154,6 @@ namespace FlowerShopApp
                 else { ClearPhoto_Click(null, null); }
             }
         }
-
-        // Інші кнопки
         private void Search_Click(object sender, RoutedEventArgs e) =>
             LoadData($"SELECT * FROM Flower WHERE name LIKE N'%{txtSearch.Text}%'");
 
@@ -170,3 +165,5 @@ namespace FlowerShopApp
             LoadData("SELECT f.name, r.review_text, r.score FROM Flower f JOIN Review r ON f.id_flower = r.id_flower");
     }
 }
+
+
